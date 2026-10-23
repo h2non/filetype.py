@@ -73,7 +73,7 @@ if __name__ == "__main__":
 - **gif** - `image/gif`
 - **webp** - `image/webp`
 - **cr2** - `image/x-canon-cr2`
-- **tif** - `image/tiff`
+- **tif** - `image/tiff` (classic TIFF and BigTIFF)
 - **bmp** - `image/bmp`
 - **jxr** - `image/vnd.ms-photo`
 - **psd** - `image/vnd.adobe.photoshop`
