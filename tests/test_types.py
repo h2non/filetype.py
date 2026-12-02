@@ -2,8 +2,11 @@
 
 from __future__ import absolute_import
 
+import io
 import os
+import struct
 import unittest
+import zipfile
 
 import filetype
 
@@ -154,3 +157,149 @@ class TestFileType(unittest.TestCase):
         self.assertTrue(kind is not None)
         self.assertEqual(kind.mime, 'application/vnd.oasis.opendocument.presentation')
         self.assertEqual(kind.extension, 'odp')
+
+    def test_guess_ooxml_with_leading_entries(self):
+        cases = [
+            (
+                'docx',
+                'application/vnd.openxmlformats-officedocument.'
+                'wordprocessingml.document',
+                'word/document.xml',
+            ),
+            (
+                'xlsx',
+                'application/vnd.openxmlformats-officedocument.'
+                'spreadsheetml.sheet',
+                'xl/workbook.xml',
+            ),
+            (
+                'pptx',
+                'application/vnd.openxmlformats-officedocument.'
+                'presentationml.presentation',
+                'ppt/presentation.xml',
+            ),
+        ]
+        for expected_ext, expected_mime, target_entry in cases:
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, 'w', compression=zipfile.ZIP_DEFLATED) as zf:
+                for i in range(5):
+                    zf.writestr('[trash]/{:04d}.dat'.format(i), b'trash-data')
+                zf.writestr(target_entry, b'<root/>')
+                zf.writestr('[Content_Types].xml', b'<Types/>')
+            kind = filetype.guess(buf.getvalue())
+            self.assertIsNotNone(kind)
+            self.assertEqual(kind.mime, expected_mime)
+            self.assertEqual(kind.extension, expected_ext)
+
+    def test_guess_docx_streaming_zip_with_leading_entries(self):
+        class NonSeekableStream(io.RawIOBase):
+            def __init__(self):
+                self.data = bytearray()
+
+            def writable(self):
+                return True
+
+            def seekable(self):
+                return False
+
+            def write(self, b):
+                self.data.extend(b)
+                return len(b)
+
+        stream = NonSeekableStream()
+        with zipfile.ZipFile(stream, 'w', compression=zipfile.ZIP_STORED) as zf:
+            zf.writestr('[trash]/0000.dat', b'prefix-PK\x03\x04-fake-header')
+            zf.writestr('[trash]/0001.dat', b'more-trash')
+            zf.writestr('word/document.xml', b'<w:document/>')
+        kind = filetype.guess(bytes(stream.data))
+        self.assertIsNotNone(kind)
+        self.assertEqual(
+            kind.mime,
+            'application/vnd.openxmlformats-officedocument.'
+            'wordprocessingml.document',
+        )
+        self.assertEqual(kind.extension, 'docx')
+
+        plain_stream = NonSeekableStream()
+        fake_ooxml = (
+            b'PK\x03\x04\x14\x00\x00\x00\x00\x00'
+            + b'\x00' * 20
+            + b'word/document.xml'
+        )
+        with zipfile.ZipFile(
+            plain_stream, 'w', compression=zipfile.ZIP_STORED
+        ) as zf:
+            zf.writestr('[trash]/0000.dat', fake_ooxml)
+            zf.writestr('readme.txt', b'plain streaming zip')
+        plain_kind = filetype.guess(bytes(plain_stream.data))
+        self.assertIsNotNone(plain_kind)
+        self.assertEqual(plain_kind.mime, 'application/zip')
+        self.assertEqual(plain_kind.extension, 'zip')
+
+    def test_guess_pptx_with_embedded_docx_not_misdetected_as_docx(self):
+        embedded_docx = io.BytesIO()
+        with zipfile.ZipFile(
+            embedded_docx, 'w', compression=zipfile.ZIP_STORED
+        ) as zf:
+            zf.writestr('word/document.xml', b'<w:document/>')
+
+        outer = io.BytesIO()
+        with zipfile.ZipFile(outer, 'w', compression=zipfile.ZIP_STORED) as zf:
+            zf.writestr('[Content_Types].xml', b'<Types/>')
+            zf.writestr('ppt/presentation.xml', b'<p:presentation/>')
+            zf.writestr(
+                'ppt/embeddings/Object1.docx', embedded_docx.getvalue()
+            )
+        kind = filetype.guess(outer.getvalue())
+        self.assertIsNotNone(kind)
+        self.assertEqual(
+            kind.mime,
+            'application/vnd.openxmlformats-officedocument.'
+            'presentationml.presentation',
+        )
+        self.assertEqual(kind.extension, 'pptx')
+
+    def test_guess_docx_zip64_leading_entry(self):
+        payload1 = b'abc'
+        name1 = b'[trash]/0000.dat'
+        extra1 = struct.pack('<HHQQ', 0x0001, 16, len(payload1), len(payload1))
+        header1 = struct.pack(
+            '<4sHHHHHIIIHH',
+            b'PK\x03\x04',
+            45,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0xFFFFFFFF,
+            0xFFFFFFFF,
+            len(name1),
+            len(extra1),
+        )
+        name2 = b'word/document.xml'
+        header2 = struct.pack(
+            '<4sHHHHHIIIHH',
+            b'PK\x03\x04', 20, 0, 0, 0, 0, 0, 0, 0, len(name2), 0
+        )
+        data = header1 + name1 + extra1 + payload1 + header2 + name2
+        kind = filetype.guess(data)
+        self.assertIsNotNone(kind)
+        self.assertEqual(
+            kind.mime,
+            'application/vnd.openxmlformats-officedocument.'
+            'wordprocessingml.document',
+        )
+        self.assertEqual(kind.extension, 'docx')
+
+    def test_guess_zip_not_misdetected_as_ooxml(self):
+        buf = io.BytesIO()
+        payload = b'PK\x03\x04\x14\x00\x00\x00\x00\x00' + b'\x00' * 20
+        payload += b'word/document.xml'
+        with zipfile.ZipFile(buf, 'w', compression=zipfile.ZIP_STORED) as zf:
+            zf.writestr('[trash]/0000.dat', payload)
+            zf.writestr('readme.txt', b'plain zip')
+        kind = filetype.guess(buf.getvalue())
+        self.assertIsNotNone(kind)
+        self.assertEqual(kind.mime, 'application/zip')
+        self.assertEqual(kind.extension, 'zip')

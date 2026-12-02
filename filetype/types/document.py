@@ -2,17 +2,33 @@
 
 from __future__ import absolute_import
 
+import struct
+
 from .base import Type
+
+_OOXML_PREFIXES = (
+    (
+        b"word/",
+        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ),
+    (
+        b"ppt/",
+        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    ),
+    (
+        b"xl/",
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+    ),
+)
 
 
 class ZippedDocumentBase(Type):
     def match(self, buf):
         # start by checking for ZIP local file header signature
-        idx = self.search_signature(buf, 0, 6000)
-        if idx != 0:
-            return
+        if len(buf) < 4 or buf[:4] != b"PK\x03\x04":
+            return False
 
-        return self.match_document(buf)
+        return bool(self.match_document(buf))
 
     def match_document(self, buf):
         raise NotImplementedError
@@ -53,50 +69,134 @@ class OpenDocument(ZippedDocumentBase):
 
 class OfficeOpenXml(ZippedDocumentBase):
     def match_document(self, buf):
-        # Check if first file in archive is the identifying file
-        ft = self.match_filename(buf, 0x1E)
-        if ft:
-            return ft
+        pos = 0
+        buf_len = len(buf)
+        while pos != -1 and pos + 30 <= buf_len:
+            if buf[pos:pos + 4] != b"PK\x03\x04":
+                return False
 
-        # Otherwise check that the fist file is one of these
-        if (
-            not self.compare_bytes(buf, b"[Content_Types].xml", 0x1E)
-            and not self.compare_bytes(buf, b"_rels/.rels", 0x1E)
-            and not self.compare_bytes(buf, b"docProps", 0x1E)
-        ):
-            return
+            flags = struct.unpack_from("<H", buf, pos + 6)[0]
+            compressed_size, uncompressed_size, filename_len, extra_len = (
+                struct.unpack_from("<IIHH", buf, pos + 18)
+            )
 
-        # Loop through next 3 files and check if they match
-        # NOTE: OpenOffice/Libreoffice orders ZIP entry differently, so check the 4th file
-        # https://github.com/h2non/filetype/blob/d730d98ad5c990883148485b6fd5adbdd378364a/matchers/document.go#L134
-        idx = 0
-        for i in range(4):
-            # Search for next file header
-            idx = self.search_signature(buf, idx + 4, 6000)
-            if idx == -1:
-                return
-
-            # Filename is at file header + 30
-            ft = self.match_filename(buf, idx + 30)
-            if ft:
+            ft = self.match_filename(buf, pos + 30, filename_len)
+            if ft is not None:
                 return ft
 
-    def match_filename(self, buf, offset):
-        if self.compare_bytes(buf, b"word/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+            pos = self._next_local_header(
+                buf,
+                pos,
+                flags,
+                compressed_size,
+                uncompressed_size,
+                filename_len,
+                extra_len,
             )
-        if self.compare_bytes(buf, b"ppt/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.presentationml.presentation"
+
+        return False
+
+    def _zip64_compressed_size(self, buf, extra_start, extra_end, uncompressed_size):
+        extra_pos = extra_start
+        while extra_pos + 4 <= extra_end:
+            header_id, block_size = struct.unpack_from("<HH", buf, extra_pos)
+            block_start = extra_pos + 4
+            block_end = block_start + block_size
+            if block_end > extra_end:
+                return None
+            if header_id == 0x0001:
+                offset = 8 if uncompressed_size == 0xFFFFFFFF else 0
+                if block_size >= offset + 8:
+                    return struct.unpack_from("<Q", buf, block_start + offset)[0]
+                return None
+            extra_pos = block_end
+        return None
+
+    def _next_local_header(
+        self,
+        buf,
+        pos,
+        flags,
+        compressed_size,
+        uncompressed_size,
+        filename_len,
+        extra_len,
+    ):
+        buf_len = len(buf)
+        extra_start = pos + 30 + filename_len
+        data_start = extra_start + extra_len
+        if data_start >= buf_len:
+            return -1
+
+        is_zip64 = compressed_size == 0xFFFFFFFF
+        if is_zip64:
+            entry_size = self._zip64_compressed_size(
+                buf, extra_start, data_start, uncompressed_size
             )
-        if self.compare_bytes(buf, b"xl/", offset):
-            return (
-                self.mime
-                == "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-            )
+        else:
+            entry_size = compressed_size
+
+        has_data_descriptor = (flags & 0x08) != 0
+        if not has_data_descriptor and entry_size is not None:
+            return data_start + entry_size
+
+        if entry_size:
+            candidate = data_start + entry_size
+            if candidate + 4 <= buf_len:
+                sig = buf[candidate:candidate + 4]
+                if sig == b"PK\x03\x04":
+                    return candidate
+                if sig == b"PK\x07\x08":
+                    dd_len = (
+                        24
+                        if is_zip64 or uncompressed_size == 0xFFFFFFFF
+                        else 16
+                    )
+                    next_pos = candidate + dd_len
+                    if (
+                        next_pos + 4 <= buf_len
+                        and buf[next_pos:next_pos + 4] == b"PK\x03\x04"
+                    ):
+                        return next_pos
+
+        search_pos = data_start
+        while search_pos < buf_len:
+            cand = self.search_signature(buf, search_pos, buf_len - search_pos)
+            if cand == -1:
+                return -1
+            if self._has_valid_data_descriptor(buf, data_start, cand):
+                return cand
+            search_pos = cand + 1
+        return -1
+
+    def _has_valid_data_descriptor(self, buf, data_start, cand):
+        if cand - 16 >= data_start and buf[cand - 16:cand - 12] == b"PK\x07\x08":
+            if struct.unpack_from("<I", buf, cand - 8)[0] == cand - 16 - data_start:
+                return True
+        if cand - 12 >= data_start:
+            if struct.unpack_from("<I", buf, cand - 8)[0] == cand - 12 - data_start:
+                return True
+        if cand - 24 >= data_start and buf[cand - 24:cand - 20] == b"PK\x07\x08":
+            if struct.unpack_from("<Q", buf, cand - 16)[0] == cand - 24 - data_start:
+                return True
+        if cand - 20 >= data_start:
+            if struct.unpack_from("<Q", buf, cand - 16)[0] == cand - 20 - data_start:
+                return True
+        return False
+
+    def match_filename(self, buf, offset, filename_len=None):
+        if filename_len is not None:
+            end = min(len(buf), offset + filename_len)
+            name = buf[offset:end]
+            for prefix, mime in _OOXML_PREFIXES:
+                if name.startswith(prefix):
+                    return self.mime == mime
+            return None
+
+        for prefix, mime in _OOXML_PREFIXES:
+            if self.compare_bytes(buf, prefix, offset):
+                return self.mime == mime
+        return None
 
 
 class Doc(Type):
