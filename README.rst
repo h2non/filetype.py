@@ -16,7 +16,7 @@ Features
 -  File discovery by kind (image, video, audio…)
 -  `Pluggable`_: add new custom type matchers
 -  `Fast`_, even processing large files
--  Only first 261 bytes representing the max file header is required, so
+-  Only first 8192 bytes representing the max file header is required, so
    you can just `pass a list of bytes`_
 -  Dependency free (just Python code, no C extensions, no libmagic
    bindings)
