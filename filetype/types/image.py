@@ -154,10 +154,7 @@ class Gif(Type):
         )
 
     def match(self, buf):
-        return (len(buf) > 2 and
-                buf[0] == 0x47 and
-                buf[1] == 0x49 and
-                buf[2] == 0x46)
+        return buf[:6] in (b'GIF87a', b'GIF89a')
 
 
 class Webp(Type):

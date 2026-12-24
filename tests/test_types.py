@@ -44,6 +44,14 @@ class TestFileType(unittest.TestCase):
         self.assertEqual(kind.mime, 'image/gif')
         self.assertEqual(kind.extension, 'gif')
 
+    def test_gif_header_versions(self):
+        for header in (b'GIF87a', b'GIF89a'):
+            self.assertEqual(filetype.guess(header).extension, 'gif')
+
+    def test_non_gif_prefixes(self):
+        for data in (b'GIF', b'GIF89', b'GIFT CARD', b'GIF90a'):
+            self.assertIsNone(filetype.guess(data))
+
     def test_guess_heic(self):
         kind = filetype.guess(FIXTURES + '/sample.heic')
         self.assertTrue(kind is not None)
