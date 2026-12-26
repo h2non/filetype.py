@@ -1,3 +1,7 @@
+## [Unreleased]
+
+**Full Changelog**: https://github.com/prateek-dagar/filetype.py/compare/v2.0.0...HEAD
+
 ## [2.0.0] - 2026-12-27
 
 ### Breaking Changes
