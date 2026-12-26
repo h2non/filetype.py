@@ -1,19 +1,11 @@
-# filetype2
+# filetype.py
 
 Small, dependency-free Python package to infer file type and MIME type by checking the magic numbers signature of a file or buffer.
-
-`filetype2` is a maintained fork of [`h2non/filetype.py`](https://github.com/h2non/filetype.py) providing modern packaging, PEP 561 type stubs, updated Python 3.11–3.15 support, and active maintenance while keeping full drop-in `import filetype` compatibility.
 
 ## Installation
 
 ```bash
-pip install filetype2
-```
-
-If migrating from `filetype`:
-
-```bash
-pip uninstall filetype && pip install filetype2
+pip install filetype
 ```
 
 ## Quick Start

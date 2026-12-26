@@ -10,17 +10,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from filetype import __version__  # noqa: E402
 
 setup(
-    name="filetype2",
+    name="filetype",
     version=__version__,
     description="Infer file type and MIME type of any file/buffer. No external dependencies.",
     long_description=codecs.open("README.md", "r", encoding="utf-8", errors="ignore").read(),
     long_description_content_type="text/markdown",
     keywords="file libmagic magic infer numbers magicnumbers discovery mime type kind",
-    url="https://github.com/prateek-dagar/filetype.py",
-    download_url="https://github.com/prateek-dagar/filetype.py/tarball/master",
+    url="https://github.com/h2non/filetype.py",
+    download_url="https://github.com/h2non/filetype.py/tarball/master",
     author="Tomas Aparicio",
     author_email="tomas@aparicio.me",
-    maintainer="Prateek Dagar",
     license="MIT",
     license_files=["LICENSE"],
     classifiers=[

@@ -9,8 +9,8 @@ sys.path.insert(0, str(ROOT_DIR))
 import filetype  # noqa: E402
 
 # Project information
-project = "filetype2"
-copyright = "2026, Tomas Aparicio & Prateek Dagar"
+project = "filetype.py"
+copyright = "2026, Tomas Aparicio"
 author = "Tomas Aparicio"
 release = filetype.__version__
 version = filetype.__version__

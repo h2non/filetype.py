@@ -3,7 +3,7 @@ requires = ["setuptools>=75.0.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "filetype2"
+name = "filetype"
 dynamic = ["version"]
 description = "Infer file type and MIME type of any file/buffer. No external dependencies."
 readme = "README.md"
@@ -11,9 +11,6 @@ requires-python = ">=3.11"
 license = {text = "MIT"}
 authors = [
     {name = "Tomas Aparicio", email = "tomas@aparicio.me"}
-]
-maintainers = [
-    {name = "Prateek Dagar"}
 ]
 keywords = ["file", "libmagic", "magic", "infer", "numbers", "magicnumbers", "discovery", "mime", "type", "kind"]
 classifiers = [
@@ -37,11 +34,11 @@ classifiers = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/prateek-dagar/filetype.py"
-Repository = "https://github.com/prateek-dagar/filetype.py"
-Documentation = "https://filetype2.readthedocs.io/en/stable/"
-Changelog = "https://github.com/prateek-dagar/filetype.py/blob/master/CHANGELOG.md"
-Issues = "https://github.com/prateek-dagar/filetype.py/issues"
+Homepage = "https://github.com/h2non/filetype.py"
+Repository = "https://github.com/h2non/filetype.py"
+Documentation = "https://h2non.github.io/filetype.py/"
+Changelog = "https://github.com/h2non/filetype.py/blob/master/CHANGELOG.md"
+Issues = "https://github.com/h2non/filetype.py/issues"
 
 [project.optional-dependencies]
 test = [
@@ -67,7 +64,7 @@ docs = [
     "sphinx-rtd-theme>=3.1.0",
 ]
 dev = [
-    "filetype2[test,lint,docs]",
+    "filetype[test,lint,docs]",
     "build>=1.2.2",
     "twine>=6.0.0",
     "check-manifest>=0.50",

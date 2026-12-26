@@ -1,6 +1,4 @@
-# filetype2 [![PyPI](https://img.shields.io/pypi/v/filetype2.svg?style=flat-square)](https://pypi.org/project/filetype2/) [![Pyversions](https://img.shields.io/pypi/pyversions/filetype2.svg?style=flat-square)](https://pypi.org/project/filetype2/) [![Documentation Status](https://readthedocs.org/projects/filetype2/badge/?version=stable)](https://filetype2.readthedocs.io/en/stable/?badge=stable) [![codecov](https://codecov.io/gh/prateek-dagar/filetype.py/graph/badge.svg)](https://codecov.io/gh/prateek-dagar/filetype.py)
-
-> **Note**: `filetype2` is an actively maintained fork of [`h2non/filetype.py`](https://github.com/h2non/filetype.py) with PEP 561 type stubs, Python 3.11–3.15 support, and modern packaging. It is a drop-in replacement keeping `import filetype`.
+# filetype.py [![PyPI](https://img.shields.io/pypi/v/filetype.svg?style=flat-square)](https://pypi.org/project/filetype/) [![Pyversions](https://img.shields.io/pypi/pyversions/filetype.svg?style=flat-square)](https://pypi.org/project/filetype/) [![API](https://img.shields.io/badge/api-docs-green.svg)](https://h2non.github.io/filetype.py)
 
 Small and dependency free [Python](http://python.org) package to infer
 file type and MIME type checking the [magic
@@ -27,15 +25,11 @@ Go package.
 
 ## Installation
 
-    pip install filetype2
-
-If migrating from `filetype`:
-
-    pip uninstall filetype && pip install filetype2
+    pip install filetype
 
 ## API
 
-See [annotated API reference](https://filetype2.readthedocs.io/en/stable/).
+See [annotated API reference](https://h2non.github.io/filetype.py/).
 
 ## Examples
 

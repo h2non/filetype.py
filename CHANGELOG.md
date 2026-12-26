@@ -1,27 +1,19 @@
 # Changelog
 
-## [2.0.1] - 2026-12-28
-
-**Full Changelog**: https://github.com/prateek-dagar/filetype.py/compare/v2.0.0...v2.0.1
-
-### Fixed
-- **BMP Header Validation**: Require a 14-byte `BITMAPFILEHEADER` with zeroed reserved bytes so plain ASCII text starting with `"BM"` is not misdetected as `image/bmp` ([`h2non/filetype#117`](https://github.com/h2non/filetype/issues/117), [`h2non/filetype#160`](https://github.com/h2non/filetype/pull/160), thanks @team-humaki).
-- **BigTIFF Support**: Recognize 16-byte little-endian and big-endian BigTIFF headers as `image/tiff` ([`h2non/filetype.py#223`](https://github.com/h2non/filetype.py/issues/223), [`h2non/filetype.py#224`](https://github.com/h2non/filetype.py/pull/224), thanks @CosmonautJones).
-- **DICOM Preamble Precedence**: Check DICOM signatures before TIFF so DICOM files with a TIFF preamble are not misidentified as TIFF ([`h2non/filetype.py#198`](https://github.com/h2non/filetype.py/issues/198), [`h2non/filetype.py#207`](https://github.com/h2non/filetype.py/pull/207), thanks @saitakarcesme).
-- **Packaging & Docs**: Build `py3-none-any.whl` (instead of `py2.py3`), add `Typing :: Typed` PyPI classifier, sync `README.md` (`8192 bytes`, `Python 3.11–3.15`, full format list, f-strings), and nest historical changelog versions under Changelog in Sphinx docs.
-
-## [2.0.0] - 2026-12-27
-
-**Full Changelog**: https://github.com/prateek-dagar/filetype.py/compare/v1.2.0...v2.0.0
+## [Unreleased]
 
 ### Breaking Changes
 - **Minimum Python Version**: Dropped Python 3.8–3.10; now supports Python 3.11 through 3.15.
 
 ### Added
 - **PEP 561 Type Safety**: Added inline `.pyi` type stubs and `py.typed` marker for full IDE and `mypy` support.
-- **Maintained PyPI Package (`filetype2`)**: Published as a drop-in replacement for `filetype` (`import filetype`), including all unreleased upstream fixes since `1.2.0`.
-- **Documentation**: Added Sphinx documentation site for ReadTheDocs.
+- **Modern Packaging & CI**: Added `pyproject.toml`, split `requirements-{tests,lint,docs,dev}.txt`, `Typing :: Typed` classifier, `py3-none-any.whl` wheel tag, and modernized GitHub Actions workflows.
+- **Documentation**: Added Sphinx documentation site for ReadTheDocs and synced `README.md` (`8192` bytes header size and full format list).
 
+### Fixed
+- **BMP Header Validation**: Require a 14-byte `BITMAPFILEHEADER` with zeroed reserved bytes so plain ASCII text starting with `"BM"` is not misdetected as `image/bmp` ([`h2non/filetype#117`](https://github.com/h2non/filetype/issues/117), [`h2non/filetype#160`](https://github.com/h2non/filetype/pull/160), thanks @team-humaki).
+- **BigTIFF Support**: Recognize 16-byte little-endian and big-endian BigTIFF headers as `image/tiff` ([`h2non/filetype.py#223`](https://github.com/h2non/filetype.py/issues/223), [`h2non/filetype.py#224`](https://github.com/h2non/filetype.py/pull/224), thanks @CosmonautJones).
+- **DICOM Preamble Precedence**: Check DICOM signatures before TIFF so DICOM files with a TIFF preamble are not misidentified as TIFF ([`h2non/filetype.py#198`](https://github.com/h2non/filetype.py/issues/198), [`h2non/filetype.py#207`](https://github.com/h2non/filetype.py/pull/207), thanks @saitakarcesme).
 
 ## v1.2.0 / 2022-11-02
 
