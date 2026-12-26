@@ -34,7 +34,9 @@ else:
 ```{toctree}
 :maxdepth: 2
 
+examples
 api
 contributing
+contributors
 changelog
 ```
