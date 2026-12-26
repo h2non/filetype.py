@@ -1,3 +1,13 @@
+## [2.0.0] - 2026-12-27
+
+### Breaking Changes
+- **Minimum Python Version**: Dropped Python 3.8–3.10; now supports Python 3.11 through 3.15.
+
+### Added
+- **PEP 561 Type Safety**: Added inline `.pyi` type stubs and `py.typed` marker for full IDE and `mypy` support.
+- **Maintained PyPI Package (`filetype2`)**: Published as a drop-in replacement for `filetype` (`import filetype`), including all unreleased upstream fixes since `1.2.0`.
+- **Documentation**: Added Sphinx documentation site for ReadTheDocs.
+
 
 v1.2.0 / 2022-11-02
 ===================

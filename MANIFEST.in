@@ -1,4 +1,23 @@
 include README.md
 include LICENSE
 include CHANGELOG.md
-graft tests/
+include CONTRIBUTING.md
+include CONTRIBUTORS.md
+include Makefile
+include tox.ini
+include pyproject.toml
+include .readthedocs.yaml
+include requirements-dev.txt
+include requirements-tests.txt
+include requirements-lint.txt
+include requirements-docs.txt
+include docs/conf.py
+include docs/*.md
+include .coveragerc
+include .editorconfig
+include .pre-commit-config.yaml
+include .all-contributorsrc
+
+graft tests
+recursive-include examples *.py
+recursive-include filetype *.pyi py.typed

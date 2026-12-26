@@ -23,5 +23,6 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-docs/
+docs/_build/
 .python-version
+TODO.md

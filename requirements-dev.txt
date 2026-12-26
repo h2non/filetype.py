@@ -1,3 +1,7 @@
-pytest
-pytest-benchmark
-flake8
+-r requirements-tests.txt
+-r requirements-docs.txt
+-r requirements-lint.txt
+build>=1.2.2
+twine>=6.0.0
+check-manifest>=0.50
+tox>=4.24.0
