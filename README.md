@@ -1,6 +1,6 @@
-# filetype2 [![PyPI](https://img.shields.io/pypi/v/filetype2.svg?maxAge=2592000&style=flat-square)](https://pypi.org/project/filetype2/) [![Pyversions](https://img.shields.io/pypi/pyversions/filetype2.svg?style=flat-square)](https://pypi.org/project/filetype2/) [![Documentation Status](https://readthedocs.org/projects/filetype2/badge/?version=stable)](https://filetype2.readthedocs.io/en/stable/?badge=stable)
+# filetype2 [![PyPI](https://img.shields.io/pypi/v/filetype2.svg?style=flat-square)](https://pypi.org/project/filetype2/) [![Pyversions](https://img.shields.io/pypi/pyversions/filetype2.svg?style=flat-square)](https://pypi.org/project/filetype2/) [![Documentation Status](https://readthedocs.org/projects/filetype2/badge/?version=stable)](https://filetype2.readthedocs.io/en/stable/?badge=stable)
 
-> **Note**: `filetype2` is an actively maintained fork of [`h2non/filetype.py`](https://github.com/h2non/filetype.py) with PEP 561 type stubs, Python 3.8–3.14 support, and modern packaging. It is a drop-in replacement keeping `import filetype`.
+> **Note**: `filetype2` is an actively maintained fork of [`h2non/filetype.py`](https://github.com/h2non/filetype.py) with PEP 561 type stubs, Python 3.11–3.15 support, and modern packaging. It is a drop-in replacement keeping `import filetype`.
 
 Small and dependency free [Python](http://python.org) package to infer
 file type and MIME type checking the [magic
