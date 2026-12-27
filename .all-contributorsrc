@@ -8,6 +8,19 @@
   ],
   "imageSize": 100,
   "commit": true,
-  "contributors": [],
-  "contributorsPerLine": 7
+  "contributors": [
+    {
+      "login": "prateek-dagar",
+      "name": "Prateek Dagar",
+      "avatar_url": "https://avatars.githubusercontent.com/u/107306613?v=4",
+      "profile": "https://github.com/prateek-dagar",
+      "contributions": [
+        "code",
+        "test"
+      ]
+    }
+  ],
+  "contributorsPerLine": 7,
+  "commitType": "docs",
+  "commitConvention": "angular"
 }

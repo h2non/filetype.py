@@ -5,5 +5,17 @@ A special thanks to the original creator and main maintainer of this library, [T
 Thanks to all the contributors who have helped make this project better!
 
 <!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
-<!-- placeholder for the bot to insert the contributors grid -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/prateek-dagar"><img src="https://avatars.githubusercontent.com/u/107306613?v=4&size=100" width="100px" height="100px" alt="Prateek Dagar"/><br /><sub><b>Prateek Dagar</b></sub></a><br /><a href="https://github.com/prateek-dagar/filetype.py/commits?author=prateek-dagar" title="Code">💻</a> <a href="https://github.com/prateek-dagar/filetype.py/commits?author=prateek-dagar" title="Tests">⚠️</a></td>
+    </tr>
+  </tbody>
+</table>
+
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+
 <!-- ALL-CONTRIBUTORS-LIST:END -->
