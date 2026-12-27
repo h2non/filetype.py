@@ -1,7 +1,9 @@
 import os
 import unittest
+from pathlib import Path
 
 import filetype
+from filetype.types import Type
 
 # Absolute path to fixtures directory
 FIXTURES = os.path.dirname(os.path.abspath(__file__)) + "/fixtures"
@@ -109,3 +111,35 @@ class TestFileTypeMIME(unittest.TestCase):
         buf = bytearray([0x49, 0x49, 0x2A, 0x0])
         mime = filetype.guess_mime(buf)
         self.assertTrue(mime is None)
+
+    def test_guess_pathlike(self):
+        kind = filetype.guess(Path(__file__).parent / "fixtures" / "sample.jpg")
+        self.assertIsNotNone(kind)
+        self.assertEqual(kind.extension, "jpg")
+        self.assertEqual(kind.mime, "image/jpeg")
+
+    def test_get_type(self):
+        self.assertEqual(filetype.get_type(ext="jpg").mime, "image/jpeg")
+        self.assertEqual(filetype.get_type(mime="image/png").extension, "png")
+        self.assertIsNone(filetype.get_type(ext="nonexistent_ext_xyz"))
+
+    def test_add_type(self):
+        class CustomType(Type):
+            def __init__(self):
+                super().__init__(mime="application/x-custom", extension="cst")
+
+            def match(self, buf):
+                return buf[:4] == b"CSTM"
+
+        custom = CustomType()
+        filetype.add_type(custom)
+        try:
+            kind = filetype.guess(b"CSTM1234")
+            self.assertIsNotNone(kind)
+            self.assertEqual(kind.extension, "cst")
+            self.assertEqual(kind.mime, "application/x-custom")
+        finally:
+            filetype.types.remove(custom)
+
+        with self.assertRaises(TypeError):
+            filetype.add_type(CustomType)

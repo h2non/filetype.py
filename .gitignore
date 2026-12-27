@@ -8,6 +8,7 @@ htmlcov/
 .tox/
 .coverage
 .coverage.*
+coverage.xml
 .cache
 
 # Distribution / packaging

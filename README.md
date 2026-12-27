@@ -1,4 +1,4 @@
-# filetype2 [![PyPI](https://img.shields.io/pypi/v/filetype2.svg?style=flat-square)](https://pypi.org/project/filetype2/) [![Pyversions](https://img.shields.io/pypi/pyversions/filetype2.svg?style=flat-square)](https://pypi.org/project/filetype2/) [![Documentation Status](https://readthedocs.org/projects/filetype2/badge/?version=stable)](https://filetype2.readthedocs.io/en/stable/?badge=stable)
+# filetype2 [![PyPI](https://img.shields.io/pypi/v/filetype2.svg?style=flat-square)](https://pypi.org/project/filetype2/) [![Pyversions](https://img.shields.io/pypi/pyversions/filetype2.svg?style=flat-square)](https://pypi.org/project/filetype2/) [![Documentation Status](https://readthedocs.org/projects/filetype2/badge/?version=stable)](https://filetype2.readthedocs.io/en/stable/?badge=stable) [![codecov](https://codecov.io/gh/prateek-dagar/filetype.py/graph/badge.svg)](https://codecov.io/gh/prateek-dagar/filetype.py)
 
 > **Note**: `filetype2` is an actively maintained fork of [`h2non/filetype.py`](https://github.com/h2non/filetype.py) with PEP 561 type stubs, Python 3.11–3.15 support, and modern packaging. It is a drop-in replacement keeping `import filetype`.
 

@@ -7,6 +7,7 @@ include Makefile
 include tox.ini
 include pyproject.toml
 include .readthedocs.yaml
+include codecov.yml
 include requirements-dev.txt
 include requirements-tests.txt
 include requirements-lint.txt

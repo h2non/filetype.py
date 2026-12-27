@@ -243,3 +243,21 @@ class TestFileType(unittest.TestCase):
         self.assertIsNotNone(kind)
         self.assertEqual(kind.mime, "application/x-ms-shortcut")
         self.assertEqual(kind.extension, "lnk")
+
+    def test_guess_lz4(self):
+        kind = filetype.guess(bytearray([0x04, 0x22, 0x4D, 0x18, 0x00]))
+        self.assertIsNotNone(kind)
+        self.assertEqual(kind.extension, "lz4")
+        self.assertEqual(kind.mime, "application/x-lz4")
+
+    def test_guess_lzop(self):
+        kind = filetype.guess(bytearray([0x89, 0x4C, 0x5A, 0x4F, 0x00, 0x0D, 0x0A, 0x1A]))
+        self.assertIsNotNone(kind)
+        self.assertEqual(kind.extension, "lzo")
+        self.assertEqual(kind.mime, "application/x-lzop")
+
+    def test_guess_brotli(self):
+        kind = filetype.guess(bytearray([0xCE, 0xB2, 0xCF, 0x81]))
+        self.assertIsNotNone(kind)
+        self.assertEqual(kind.extension, "br")
+        self.assertEqual(kind.mime, "application/x-brotli")
