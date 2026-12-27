@@ -13,8 +13,7 @@
 - **Documentation**: Added Sphinx documentation site for ReadTheDocs.
 
 
-v1.2.0 / 2022-11-02
-===================
+## v1.2.0 / 2022-11-02
 
   * chore(version): bump minor
   * Merge pull request #147 from sayanarijit/fix-146
@@ -62,8 +61,7 @@ v1.2.0 / 2022-11-02
   * test: fix the zst test sample file
   * fix(readme): rst syntax wtf
 
-v1.1.0 / 2022-07-12
-===================
+## v1.1.0 / 2022-07-12
 
   * feat(version): bump minor
   * Merge pull request #127 from ferstar/master
@@ -77,8 +75,7 @@ v1.1.0 / 2022-07-12
   * BugFix for uncaught exceptions
   * Support PDF with BOM
 
-v1.0.13 / 2022-04-21
-====================
+## v1.0.13 / 2022-04-21
 
   * chore(version): bump patch
   * chore(version): bump patch
@@ -90,8 +87,7 @@ v1.0.13 / 2022-04-21
   *  add APNG support (part 2)
   * add APNG support (part 1)
 
-v1.0.12 / 2022-04-19
-====================
+## v1.0.12 / 2022-04-19
 
   * Merge branch 'master' of https://github.com/h2non/filetype.py
   * feat: version bump
@@ -99,14 +95,12 @@ v1.0.12 / 2022-04-19
   * fix(font): minimum length check (woff)
   * Add support for more WOFF/WOFF2 flavors
 
-v1.0.10 / 2022-02-03
-====================
+## v1.0.10 / 2022-02-03
 
   * Merge pull request #113 from nottaw/master
   * Use `==` for string comparisons
 
-v1.0.9 / 2021-12-20
-===================
+## v1.0.9 / 2021-12-20
 
   * Update __init__.py
   * Merge pull request #111 from asfaltboy/patch-1
@@ -115,8 +109,7 @@ v1.0.9 / 2021-12-20
   * Add AIFF support
   * fix(Readme): rst syntax
 
-v1.0.5 / 2019-03-01
-===================
+## v1.0.5 / 2019-03-01
 
   * Merge pull request #36 from JorjMcKie/master
   * Update README.rst
@@ -126,24 +119,21 @@ v1.0.5 / 2019-03-01
   * Merge pull request #35 from papis/master
   * Delete docs since are not linked to anything
 
-v1.0.4 / 2019-02-09
-===================
+## v1.0.4 / 2019-02-09
 
   * Merge pull request #34 from ltrojana3d/add_dicom_type
   * min bugfix
   * add Dcm class to IMAGE
   * adding image.Dcm class
 
-v1.0.3 / 2019-02-01
-===================
+## v1.0.3 / 2019-02-01
 
   * Merge pull request #32 from petergaultney/support-reading-bytes-from-readables
   * Merge pull request #33 from dotlambda/patch-1
   * Include tests in PyPI tarball
   * Support reading bytes directly from duck-typed readables
 
-v1.0.1 / 2019-01-11
-===================
+## v1.0.1 / 2019-01-11
 
   * Merge pull request #31 from david-poirier-csn/master
   * removed py3.3 from travis
@@ -158,8 +148,7 @@ v1.0.1 / 2019-01-11
   * Merge pull request #25 from CloudFerro/wip-fix-byte-reading
   * Fixed number of read bytes in utils.py
 
-v1.0.1 / 2018-04-14
-===================
+## v1.0.1 / 2018-04-14
 
   * Merge pull request #22 from gaul/memoryview
   * Merge pull request #23 from gaul/avoid-bytearray-copy
@@ -170,8 +159,7 @@ v1.0.1 / 2018-04-14
   * Merge pull request #19 from williamjmorenor/patch-1
   * Create MANIFEST.in
 
-v1.0.0 / 2017-07-26
-===================
+## v1.0.0 / 2017-07-26
 
   * feat(docs): add static documentation
   * feat(version): bump to v1.0.0
@@ -184,8 +172,7 @@ v1.0.0 / 2017-07-26
   * Fix style typo in README.md
   * Code cosmetics
 
-v0.1.6 / 2017-06-25
-===================
+## v0.1.6 / 2017-06-25
 
   * Merge pull request #12 from vuolter/patch-1
   * Update .travis.yml
@@ -194,8 +181,7 @@ v0.1.6 / 2017-06-25
   * feat(version): bump to v0.1.5
   * fix(Makefile): fix command
 
-v0.1.5 / 2017-05-17
-===================
+## v0.1.5 / 2017-05-17
 
   * Merge pull request #11 from pkravetskiy/master
   * fixed naming conflict
@@ -204,8 +190,7 @@ v0.1.5 / 2017-05-17
   * fix(setup.py): use single-line package summary
   * feat(version): bump to v0.1.4
 
-v0.1.4 / 2017-04-08
-===================
+## v0.1.4 / 2017-04-08
 
   * Merge pull request #10 from liam-middlebrook/fix-gif-mimetype
   * Fix mimetype for Gif Images
