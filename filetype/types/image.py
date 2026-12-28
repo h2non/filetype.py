@@ -256,7 +256,13 @@ class Bmp(Type):
         )
 
     def match(self, buf):
-        return len(buf) > 1 and buf[0] == 0x42 and buf[1] == 0x4D
+        # BITMAPFILEHEADER is 14 bytes: "BM" + size + reserved (must be 0) + pixel offset.
+        # Matching only "BM" treats short ASCII like "BMW" as image/bmp (h2non/filetype#117).
+        if len(buf) < 14:
+            return False
+        if buf[0] != 0x42 or buf[1] != 0x4D:
+            return False
+        return buf[6] == 0 and buf[7] == 0 and buf[8] == 0 and buf[9] == 0
 
 
 class Jxr(Type):

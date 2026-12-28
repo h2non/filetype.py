@@ -345,3 +345,19 @@ class TestBigTiff(unittest.TestCase):
             cr2 = classic[:8] + b"CR\x02\x00" + b"\x00" * 4
             self.assertEqual(filetype.guess_extension(cr2), "cr2")
             self.assertEqual(filetype.guess_mime(cr2), "image/x-canon-cr2")
+
+
+class TestBmpHeader(unittest.TestCase):
+    def test_bmp_rejects_ascii_prefix_and_nonzero_reserved(self):
+        self.assertIsNone(filetype.guess(b"BMW"))
+        self.assertIsNone(filetype.guess(b"BM\x00\x00\x00\x00\x00\x00\x00\x00"))
+
+        header = bytearray(14)
+        header[0], header[1] = ord("B"), ord("M")
+        kind = filetype.guess(header)
+        self.assertIsNotNone(kind)
+        self.assertEqual(kind.extension, "bmp")
+        self.assertEqual(kind.mime, "image/bmp")
+
+        header[6] = 1
+        self.assertIsNone(filetype.guess(header))
