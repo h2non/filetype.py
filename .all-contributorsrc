@@ -27,6 +27,15 @@
       "contributions": [
         "code"
       ]
+    },
+    {
+      "login": "CosmonautJones",
+      "name": "Travis Jones",
+      "avatar_url": "https://avatars.githubusercontent.com/u/31292511?v=4",
+      "profile": "https://www.travisjohnjones.com/",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7,
