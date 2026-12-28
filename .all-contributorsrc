@@ -18,6 +18,15 @@
         "code",
         "test"
       ]
+    },
+    {
+      "login": "team-humaki",
+      "name": "team-humaki",
+      "avatar_url": "https://avatars.githubusercontent.com/u/327779464?v=4",
+      "profile": "https://github.com/team-humaki",
+      "contributions": [
+        "code"
+      ]
     }
   ],
   "contributorsPerLine": 7,
