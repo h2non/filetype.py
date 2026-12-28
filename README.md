@@ -17,11 +17,10 @@ Go package.
 - Provides file extension and MIME type inference
 - File discovery by extension or MIME type
 - File discovery by kind (image, video, audio…)
-- [Pluggable](#add-additional-file-type-matchers): add new custom type
-  matchers
-- [Fast](#benchmarks), even processing large files
-- Only first 261 bytes representing the max file header is required, so
-  you can just [pass a list of bytes](#file-header)
+- Pluggable: add new custom type matchers
+- Fast, even processing large files
+- Only first 8192 bytes representing the max file header is required, so
+  you can just pass a list of bytes or a buffer
 - Dependency free (just Python code, no C extensions, no libmagic
   bindings)
 - Cross-platform file recognition
@@ -52,8 +51,8 @@ def main():
         print("Cannot guess file type!")
         return
 
-    print("File extension: %s" % kind.extension)
-    print("File MIME type: %s" % kind.mime)
+    print(f"File extension: {kind.extension}")
+    print(f"File MIME type: {kind.mime}")
 
 
 if __name__ == "__main__":
@@ -139,6 +138,12 @@ if __name__ == "__main__":
 - **lz** - `application/x-lzip`
 - **lz4** - `application/x-lz4`
 - **zstd** - `application/zstd`
+- **elf** - `application/x-executable`
+- **mobi** - `application/x-mobipocket-ebook`
+- **pcap** - `application/vnd.tcpdump.pcap`
+- **pcapng** - `application/x-pcapng`
+- **chm** - `application/vnd.ms-htmlhelp`
+- **lnk** - `application/x-ms-shortcut`
 
 ### Document
 
@@ -154,6 +159,20 @@ if __name__ == "__main__":
 - **pptx** -
   `application/vnd.openxmlformats-officedocument.presentationml.presentation`
 - **odp** - `application/vnd.oasis.opendocument.presentation`
+- **djvu** - `image/vnd.djvu`
+
+### Font
+
+- **woff** - `application/font-woff`
+- **woff2** - `application/font-woff`
+- **ttf** - `application/font-sfnt`
+- **otf** - `application/font-sfnt`
+
+### Application
+
+- **wasm** - `application/wasm`
+- **class** - `application/java-byte-code`
+- **dex** - `application/vnd.android.dex`
 
 ### Font
 

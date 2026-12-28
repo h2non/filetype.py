@@ -40,6 +40,7 @@ setup(
         "Topic :: System",
         "Topic :: System :: Filesystems",
         "Topic :: Utilities",
+        "Typing :: Typed",
     ],
     python_requires=">=3.11",
     platforms=["any"],
