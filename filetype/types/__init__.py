@@ -1,18 +1,10 @@
-# -*- coding: utf-8 -*-
-
-from __future__ import absolute_import
-
-from . import archive
-from . import audio
-from . import application
-from . import document
-from . import font
-from . import image
-from . import video
+from . import application, archive, audio, document, font, image, video
 from .base import Type  # noqa
 
 # Supported image types
 IMAGE = (
+    # DICOM's preamble may contain another image format's signature.
+    image.Dcm(),
     image.Dwg(),
     image.Xcf(),
     image.Jpeg(),
@@ -29,10 +21,11 @@ IMAGE = (
     image.Psd(),
     image.Ico(),
     image.Heic(),
-    image.Dcm(),
     image.Avif(),
     image.Qoi(),
     image.Dds(),
+    image.Cur(),
+    image.Cr3(),
 )
 
 # Supported video types
@@ -96,12 +89,20 @@ ARCHIVE = (
     archive.Elf(),
     archive.Lz4(),
     archive.Zstd(),
+    archive.Mobi(),
+    archive.Pcap(),
+    archive.Pcapng(),
+    archive.Chm(),
+    archive.Lnk(),
 )
 
 # Supported archive container types
 APPLICATION = (
     application.Wasm(),
+    application.Class(),
+    application.Dex(),
 )
+
 
 # Supported document types
 DOCUMENT = (
@@ -114,6 +115,7 @@ DOCUMENT = (
     document.Ppt(),
     document.Pptx(),
     document.Odp(),
+    document.Djvu(),
 )
 
 

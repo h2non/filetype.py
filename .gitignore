@@ -8,6 +8,7 @@ htmlcov/
 .tox/
 .coverage
 .coverage.*
+coverage.xml
 .cache
 
 # Distribution / packaging
@@ -23,4 +24,6 @@ wheels/
 *.egg-info/
 .installed.cfg
 *.egg
-docs/
+docs/_build/
+.python-version
+TODO.md

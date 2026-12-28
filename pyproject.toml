@@ -1,0 +1,107 @@
+[build-system]
+requires = ["setuptools>=75.0.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filetype"
+dynamic = ["version"]
+description = "Infer file type and MIME type of any file/buffer. No external dependencies."
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Tomas Aparicio", email = "tomas@aparicio.me"}
+]
+keywords = ["file", "libmagic", "magic", "infer", "numbers", "magicnumbers", "discovery", "mime", "type", "kind"]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Environment :: Console",
+    "Environment :: Web Environment",
+    "Intended Audience :: Developers",
+    "Intended Audience :: System Administrators",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
+    "Programming Language :: Python :: 3.15",
+    "Topic :: System",
+    "Topic :: System :: Filesystems",
+    "Topic :: Utilities",
+    "Typing :: Typed"
+]
+
+[project.urls]
+Homepage = "https://github.com/h2non/filetype.py"
+Repository = "https://github.com/h2non/filetype.py"
+Documentation = "https://h2non.github.io/filetype.py/"
+Changelog = "https://github.com/h2non/filetype.py/blob/master/CHANGELOG.md"
+Issues = "https://github.com/h2non/filetype.py/issues"
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.3.0",
+    "pytest-cov>=6.0.0",
+    "pytest-random-order>=1.1.0",
+    "pytest-html>=4.1.0",
+    "pytest-benchmark>=5.0.0",
+    "py-cpuinfo>=9.0.0",
+]
+lint = [
+    "ruff>=0.9.0",
+    "mypy>=1.14.0",
+    "codespell>=2.4.0",
+    "typos>=1.30.0",
+    "pre-commit>=4.0.0",
+]
+docs = [
+    "myst-parser>=5.1.0",
+    "sphinx>=9.0.4",
+    "sphinx-autodoc-typehints>=3.6.1",
+    "sphinx-copybutton>=0.5.2",
+    "sphinx-rtd-theme>=3.1.0",
+]
+dev = [
+    "filetype[test,lint,docs]",
+    "build>=1.2.2",
+    "twine>=6.0.0",
+    "check-manifest>=0.50",
+    "tox>=4.24.0",
+]
+
+[project.scripts]
+filetype = "filetype.__main__:main"
+
+[tool.setuptools.dynamic]
+version = {attr = "filetype.__version__"}
+
+[tool.setuptools.packages.find]
+exclude = ["dist*", "build*", "docs*", "tests*", "examples*"]
+
+[tool.setuptools.package-data]
+filetype = ["LICENSE", "*.md", "py.typed", "*.pyi", "types/*.pyi"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes
+    "I",   # isort
+    "B",   # flake8-bugbear
+    "C4",  # flake8-comprehensions
+    "UP",  # pyupgrade
+]
+ignore = []
+
+[tool.ruff.lint.isort]
+known-first-party = ["filetype"]
+
+[tool.codespell]
+skip = "*.json,*.lock,*.html,.git,.venv,.tox,build,dist"
+ignore-words-list = "libmagic,magicnumbers,kind,nd"

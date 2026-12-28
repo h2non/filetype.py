@@ -1,0 +1,53 @@
+{
+  "projectName": "filetype.py",
+  "projectOwner": "h2non",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": [
+    "CONTRIBUTORS.md"
+  ],
+  "imageSize": 100,
+  "commit": true,
+  "contributors": [
+    {
+      "login": "prateek-dagar",
+      "name": "Prateek Dagar",
+      "avatar_url": "https://avatars.githubusercontent.com/u/107306613?v=4",
+      "profile": "https://github.com/prateek-dagar",
+      "contributions": [
+        "code",
+        "test"
+      ]
+    },
+    {
+      "login": "team-humaki",
+      "name": "team-humaki",
+      "avatar_url": "https://avatars.githubusercontent.com/u/327779464?v=4",
+      "profile": "https://github.com/team-humaki",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "CosmonautJones",
+      "name": "Travis Jones",
+      "avatar_url": "https://avatars.githubusercontent.com/u/31292511?v=4",
+      "profile": "https://www.travisjohnjones.com/",
+      "contributions": [
+        "code"
+      ]
+    },
+    {
+      "login": "saitakarcesme",
+      "name": "İbrahim S. Akarçeşme",
+      "avatar_url": "https://avatars.githubusercontent.com/u/72226290?v=4",
+      "profile": "https://github.com/saitakarcesme",
+      "contributions": [
+        "code"
+      ]
+    }
+  ],
+  "contributorsPerLine": 7,
+  "commitType": "docs",
+  "commitConvention": "angular"
+}
